@@ -1,0 +1,8 @@
+# Only the published site and the top-level documents are tracked.
+# Analysis scripts, meshes, source videos and intermediates stay local.
+/*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/docs/
+.DS_Store
