@@ -11,7 +11,10 @@ state, and the probe's trajectory through the whole descent rehearsal,
 reconstructed from the 548 camera frames in the rehearsal video CNSA released
 on 2026-12-05.
 
-The page is one self-contained file of about 20 MB, so the first load takes a
+This is version 2 (2026-12-06), rebuilt from the 2048 px release of the video;
+version 1 used the 1080 px release.
+
+The page is one self-contained file of about 25 MB, so the first load takes a
 few seconds. It needs WebGL 2.
 
 ### Using the page
@@ -19,35 +22,40 @@ few seconds. It needs WebGL 2.
 - **3D scene:** drag to rotate, Shift-drag or right-drag to pan, wheel to zoom,
   double-click or "Reset view" to restore. Buttons switch between the inertial
   and the asteroid-fixed frame and choose what the view centres on.
+- **Legend:** click an entry to show or hide the probe path, the line of
+  sight, the Sun direction, the angular momentum or the body axes. The × closes
+  the legend; the "Legend" button brings it back.
 - **Readout:** time and playback speed, range to the centre of mass, altitude,
-  radial velocity, inertial and surface-relative speed, sub-probe latitude and
-  longitude, solar phase angle, asteroid spin rate.
+  radial velocity, inertial speed, surface-relative speed, sub-probe latitude
+  and longitude, solar phase angle, asteroid spin rate.
 - **Right column:** the camera frame, and the shape model rendered from the
   reconstructed camera pose with the fitted Sun direction.
 - **Bottom row:** the distance timeline with descent and ascent rates (click or
-  drag to move in time), and the asteroid tumbling in a fixed inertial view
-  with its dimensions and rotation periods.
+  drag to move in time), and the asteroid tumbling in an inertial view with its
+  dimensions and rotation periods. The tumbling display runs on its own clock,
+  independent of the timeline; drag in it to turn the view about the body
+  centre, double-click to restore it.
 - **Deep links:** `#t=13480&target=probe&dist=24&az=0.3&el=0.6&frame=body`
   (`t` is seconds after the first frame; `target` is `both`, `asteroid` or
-  `probe`).
+  `probe`; `hide=los,axes,legend` hides overlays).
 
 ### Results
 
 | Quantity | Value |
 |---|---|
-| Size along principal axes | 29.9 × 19.6 × 13.4 m |
-| Volume, surface area | 2579 m³, 1267 m² |
+| Size along principal axes | 29.8 × 19.6 × 13.5 m |
+| Volume, surface area | 2564 m³, 1299 m² |
 | Equal-volume sphere diameter | 17.0 m |
 | Rotation state | non-principal-axis, long-axis mode (tumbling) |
 | Precession period (long axis about the angular momentum) | 27.83 min |
 | Period of rotation about the long axis | 49.67 min |
 | Long axis to angular momentum | 59°–67° |
 | Inertia ratios from the tumbling fit, I₁ : I₂ : I₃ | 0.401 : 0.827 : 1 |
-| Inertia ratios from the shape, uniform density | 0.399 : 0.826 : 1 |
-| Camera field of view | 6.46° across the 1080 px frame (self-calibrated) |
-| Closest approach | ≈ 3.6 m above the surface at about 12:43:25, 8.1 m from the centre of mass, body lat/lon ≈ +67°, −70° |
+| Inertia ratios from the shape, uniform density | 0.400 : 0.826 : 1 |
+| Camera field of view | 6.46° across the 2048 px frame (self-calibrated) |
+| Closest approach | ≈ 3.6 m above the surface at about 12:43:23, 8.1 m from the centre of mass, body lat/lon ≈ +67°, −70° |
 
-The two inertia estimates are independent and agree to better than 1%, so
+The two inertia estimates are independent and agree to better than 0.3%, so
 the shape, the rotation fit and a homogeneous interior are mutually
 consistent. The 27.8 min precession period is what ground-based lightcurves
 saw as the ~28 min "rotation period".
@@ -87,6 +95,14 @@ Times are those printed on the frames; the overlay gives no time zone.
 **Probe trajectory in the inertial frame**
 ![Inertial trajectory](docs/figures/fig6_inertial_trajectory.png)
 
+**Version 1 and version 2 of the shape under one grazing light, with the camera frame**
+![Version 1 and version 2 relief](docs/figures/fig7_v1_v2_relief.png)
+
+The grazing light exaggerates relief. The thin crease lines and stepped ledges
+were tested as possible artefacts and are, for the most part, real: surfaces
+built separately from the 300 m and the 100 m frames show the same lines, and
+the crease in the bottom row is a crack visible in the frame.
+
 ### How it was done
 
 1. The video is a slideshow of 548 camera frames. The telemetry printed on
@@ -94,8 +110,9 @@ Times are those printed on the frames; the overlay gives no time zone.
    by OCR and checked for consistency.
 2. Structure from motion (COLMAP) treats the tumbling asteroid as a static
    scene with a moving camera; 527 of the 548 frames register.
-3. Dense stereo between neighbouring views is fused with silhouettes into a
-   watertight mesh of 1.39 million facets at about 5 cm voxels.
+3. Dense stereo between neighbouring views (1361 depth maps) is fused with
+   silhouettes into a watertight mesh of 5.73 million facets on a 2.6 cm grid.
+   The page shows a 445,000-facet version.
 4. The distance printed on the frames turns out to be the distance to the
    centre of mass; it sets the metre scale.
 5. The Sun direction in each frame comes from a photometric fit. Euler's
@@ -118,14 +135,17 @@ Times are those printed on the frames; the overlay gives no time zone.
   direction in ecliptic or ICRF coordinates is not determined.
 - The probe in the page is a schematic model to scale (15 m span). Its
   orientation (boresight on the asteroid, arrays facing the Sun) is assumed.
-- Mesh detail is limited to about 10–20 cm. The albedo shading is relative,
-  not calibrated reflectance.
+- Mesh detail is about 5–10 cm where the 100 m or 34 m frames cover the
+  surface and coarser elsewhere; 7% of the surface has no stereo depth. The
+  albedo shading is relative, not calibrated reflectance.
+- Version 2 starts from version 1 (camera poses and a smoothed surface as
+  starting values), so it is a refinement, not an independent reconstruction.
 
 ### In this repository
 
 ```
 docs/index.html      the interactive page (served by GitHub Pages)
-docs/figures/        the six figures and the page preview
+docs/figures/        the seven figures and the page preview
 ```
 
 The analysis scripts, the mesh files and the intermediate data are not part of
