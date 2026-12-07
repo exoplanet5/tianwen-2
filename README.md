@@ -23,18 +23,19 @@ few seconds. It needs WebGL 2.
   double-click or "Reset view" to restore. Buttons switch between the inertial
   and the asteroid-fixed frame and choose what the view centres on.
 - **Legend:** click an entry to show or hide the probe path, the line of
-  sight, the Sun direction, the angular momentum or the body axes. The × closes
-  the legend; the "Legend" button brings it back.
+  sight, the Sun direction, the angular momentum or the body axes. The ▾ button
+  in its title row folds the list away.
 - **Readout:** time and playback speed, range to the centre of mass, altitude,
   radial velocity, inertial speed, surface-relative speed, sub-probe latitude
-  and longitude, solar phase angle, asteroid spin rate.
+  and longitude, solar phase angle, asteroid spin rate. The ▾ button folds
+  everything below the time row away.
 - **Right column:** the camera frame, and the shape model rendered from the
   reconstructed camera pose with the fitted Sun direction.
 - **Bottom row:** the distance timeline with descent and ascent rates (click or
-  drag to move in time), and the asteroid tumbling in an inertial view with its
-  dimensions and rotation periods. The tumbling display runs on its own clock,
-  independent of the timeline; drag in it to turn the view about the body
-  centre, double-click to restore it.
+  drag to move in time), and a shape-and-rotation panel: the asteroid at one
+  fixed instant in the inertial frame, with its dimensions, angular momentum
+  and rotation periods. Drag in it to turn the view about the body centre,
+  double-click to restore it.
 - **Deep links:** `#t=13480&target=probe&dist=24&az=0.3&el=0.6&frame=body`
   (`t` is seconds after the first frame; `target` is `both`, `asteroid` or
   `probe`; `hide=los,axes,legend` hides overlays).
